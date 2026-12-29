@@ -126,7 +126,13 @@ export interface Engine {
   eb: { items: Bullet[]; clear(): void };
   /** Colpi del giocatore. */
   pb: { items: Bullet[] };
+  /** Capsule raccoglibili. */
+  pk: { get(): object | null };
   boss: BossBase | null;
+  /** Strada percorsa, in unita'. */
+  dist: number;
+  /** 1 = il mondo e' fermo. */
+  halt: number;
   over: { win: boolean; t: number } | null;
   /** Limite superiore del volo del giocatore. */
   top: number;
@@ -139,6 +145,8 @@ export interface Engine {
   ev(type: string, x?: number, y?: number, a?: number | string, b?: number | string): void;
   add(points: number): number;
   hurt(): boolean;
+  /** Carica il Cannone Termico di `v` punti su 100. */
+  charge(v: number): void;
   finish(win: boolean): void;
   make(w: Wave): Enemy | null;
   shoot(x: number, y: number, angle: number, speed: number, layer: number, home?: 0 | 1 | 2): void;
@@ -224,6 +232,12 @@ export interface Theme {
   player: string;
   rock: string;
   prog?: Program;
+  /** Alone attorno agli scogli: fondale e risacca. */
+  wash?: [Rgb, Rgb];
+  /** Aria tremolante in bassa quota, 0..1. */
+  haze?: number;
+  /** Valori propri dello shader del terreno, impostati prima di disegnarlo. */
+  floor?(gl: WebGL2RenderingContext, g: Engine): void;
   low(r: Renderer, g: Engine, time: number, z: number): void;
   high(r: Renderer, g: Engine, time: number, z: number): void;
   over(r: Renderer, g: Engine, time: number, z: number): void;

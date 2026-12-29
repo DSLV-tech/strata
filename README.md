@@ -7,6 +7,7 @@ Sparatutto arcade verticale a due quote. Si gioca aprendo `index.html` da un ser
 | I, Arcipelago Spezzato | `index.html` (motore compilato e grafica) |
 | II, Canyon | `canyon.js` (grafica) e `index.html` (logica) |
 | III, Fronte Polare | sorgenti in `src/polar/`, compilati in `polar.js` |
+| IV, Fornace | `forge.js` (regole e grafica compilate) |
 
 ## Livello III
 
