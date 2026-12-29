@@ -24,6 +24,10 @@ export interface Player {
   z: number;
   /** Secondi rimanenti del cambio quota: finche' e' positivo il caccia e' intangibile. */
   trans: number;
+  /** Attesa prima del prossimo cambio quota. */
+  cd: number;
+  /** Richiesta di cambio quota ancora valida, in secondi. */
+  want: number;
   inv: number;
   shield: number;
   charge: number;
@@ -106,7 +110,7 @@ export interface BossBase {
   y: number;
   core: number;
   gens: [number, number];
-  flash: [number, number, number];
+  flash: [number, number, number, ...number[]];
   cd: number;
   n: number;
 }
@@ -140,10 +144,13 @@ export interface Engine {
   /** Velocita' di scorrimento corrente, unita' al secondo. */
   v: number;
   readonly huntIn: string;
+  /** Quanti bersagli ha il boss. */
+  readonly parts: number;
   readonly left: number;
   rnd(): number;
   ev(type: string, x?: number, y?: number, a?: number | string, b?: number | string): void;
   add(points: number): number;
+  solidAt(x: number, y: number): boolean;
   hurt(): boolean;
   /** Carica il Cannone Termico di `v` punti su 100. */
   charge(v: number): void;

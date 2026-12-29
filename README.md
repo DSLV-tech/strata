@@ -8,6 +8,7 @@ Sparatutto arcade verticale a due quote. Si gioca aprendo `index.html` da un ser
 | II, Canyon | `canyon.js` (grafica) e `index.html` (logica) |
 | III, Fronte Polare | sorgenti in `src/polar/`, compilati in `polar.js` |
 | IV, Fornace | `forge.js` (regole e grafica compilate) |
+| V, Cittadella del Cielo | `sky.js` (regole e grafica compilate) |
 
 ## Livello III
 
