@@ -50,8 +50,8 @@ export const waves: Wave[] = [
   { t: 79, type: "fence", x: 200, s: 66 },
   { t: 82, type: "heli", x: 200, drop: "seek" },
 
-  { t: 89.5, type: "aurora", x: 0 },
   { t: 85, type: "corvette", x: 200 },
+  { t: 89.5, type: "aurora", x: 0 },
   { t: 91, type: "sub", x: 130 },
   { t: 94, type: "drone", x: 260, layer: 1, drop: "pierce" },
   { t: 97, type: "aurora", x: 0 },

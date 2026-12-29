@@ -1,4 +1,4 @@
-import type { BossBase, Enemy, Engine, EngineCtor, Layer, Wave } from "./engine";
+import type { BossBase, Bullet, Enemy, Engine, EngineCtor, Layer, Wave } from "./engine";
 
 const TAU = Math.PI * 2;
 const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v));
@@ -13,7 +13,7 @@ export const TUNE = {
   sub: { crack: 0.95, up: 5.2, down: 1.7, visits: 3 },
   mine: { range: 78, fuse: 0.55, shards: 8 },
   vent: { warn: 1.05, hold: 0.4, r: 44 },
-  boss: { y: 165, coil: 135, core: 500, dive: 10, stay: 3.2, flip: 0.75, rage: 0.38, partY: 6 },
+  boss: { y: 165, coil: 135, core: 500, dive: 7, stay: 3.2, flip: 0.75, rage: 0.38, partY: 6 },
 } as const;
 
 /** Scarica d'aurora: t < 0 e' il preavviso, poi l'alta quota e' letale fino a `hold`. */
@@ -187,6 +187,13 @@ export function createEngine(Base: EngineCtor): EngineCtor {
         e.st = 1;
         if (p.layer === 0 && p.trans <= 0 && p.inv <= 0 && Math.abs(p.x - e.x) < e.tx) this.ev("gap", p.x, p.y, this.add(TUNE.score.gap));
       }
+      if (live) {
+        for (const b of this.pb.items) {
+          if (!b.on || b.layer !== 0 || Math.abs(b.y - e.y) > half || Math.abs(b.x - e.x) > e.tx - e.r) continue;
+          b.on = false;
+          this.ev("spark", b.x, b.y);
+        }
+      }
       if (live && p.layer === 0 && p.trans <= 0 && Math.abs(p.y - e.y) < half + 6 && Math.abs(p.x - e.x) < e.tx) this.hurt();
     }
 
@@ -278,10 +285,12 @@ export function createEngine(Base: EngineCtor): EngineCtor {
     override near(e: Enemy, x: number, y: number, r: number): boolean {
       if (e.type !== "fence") return super.near(e, x, y, r);
       const dx = Math.abs(x - e.x);
-      if (Math.hypot(dx - e.tx, y - e.y) < e.r + r) return true;
-      // i colpi si scaricano sull'arco; il caccia lo tocca solo se acceso, e ci pensa stepFence
-      const isPlayer = x === this.p.x && y === this.p.y;
-      return !isPlayer && dx < e.tx && Math.abs(y - e.y) < 8 + r;
+      // si danneggiano solo i piloni: l'arco ferma i colpi e il caccia in stepFence
+      return Math.hypot(dx - e.tx, y - e.y) < e.r + r;
+    }
+
+    override target(e: Enemy, b: Bullet): { x: number; y: number } {
+      return e.type === "fence" ? { x: e.x + (b.x < e.x ? -e.tx : e.tx), y: e.y } : e;
     }
 
     // ------------------------------------------------------------------- boss
@@ -358,7 +367,7 @@ export function createEngine(Base: EngineCtor): EngineCtor {
     private phase(st: LeviathanState): void {
       const b = this.boss;
       if (!b) return;
-      Object.assign(b, { st, t: 0, n: 0, cd: 1, cd2: 2.2, cd3: 5.5, stay: 0, flip: 0 });
+      Object.assign(b, { st, t: 0, n: 0, cd: 1, cd2: 2.2, cd3: st === "p2" ? 2.6 : 5.5, stay: 0, flip: 0 });
       if (st === "p2") this.ev("dive", b.x, b.y);
       this.ev("phase", 0, 0, st);
     }

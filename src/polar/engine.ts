@@ -124,6 +124,8 @@ export interface Engine {
   p: Player;
   en: { items: Enemy[] };
   eb: { items: Bullet[]; clear(): void };
+  /** Colpi del giocatore. */
+  pb: { items: Bullet[] };
   boss: BossBase | null;
   over: { win: boolean; t: number } | null;
   /** Limite superiore del volo del giocatore. */
@@ -144,6 +146,8 @@ export interface Engine {
   enemies(dt: number): void;
   hitEnemy(e: Enemy, dmg: number): void;
   collide(dt: number): void;
+  /** Punto di un nemico a cui mirano i colpi inseguitori. */
+  target(e: Enemy, b: Bullet): { x: number; y: number };
   near(e: Enemy, x: number, y: number, r: number): boolean;
   startBoss(): void;
   stepBoss(dt: number): void;
