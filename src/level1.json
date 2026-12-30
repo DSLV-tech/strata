@@ -1,0 +1,42 @@
+{
+  "name": "Shattered Archipelago",
+  "bossAt": 120,
+  "medal": {"Argento": 260000, "Oro": 300000},
+  "boss": "arconte",
+  "acts": [
+    {"t": 0, "name": "Approach", "land": [0, 1], "gap": 260, "cloud": 0.6},
+    {"t": 30, "name": "Rocky Gorge", "land": [2, 3], "gap": -60, "cloud": 0.35},
+    {"t": 70, "name": "Cloud Front", "land": [1, 0], "gap": 700, "cloud": 1},
+    {"t": 105, "name": "Breather", "land": [], "gap": 0, "cloud": 0.6, "storm": 0.35, "calm": true},
+    {"t": 120, "name": "The Biphase Archon", "land": [], "gap": 0, "cloud": 0.6, "storm": 1, "boss": true}
+  ],
+  "waves": [
+    {"t": 4, "type": "corvette", "x": 150},
+    {"t": 9, "type": "rock", "x": 290, "s": 0.7},
+    {"t": 14, "type": "interceptor", "x": 200},
+    {"t": 19, "type": "corvette", "x": 255, "drop": "fan"},
+    {"t": 24, "type": "rock", "x": 130, "s": 0.8},
+    {"t": 32, "type": "rock", "x": 215, "s": 0.8},
+    {"t": 35, "type": "turret", "x": 120},
+    {"t": 38, "type": "corvette", "x": 230, "drop": "seek"},
+    {"t": 41, "type": "rock", "x": 145, "s": 0.9},
+    {"t": 44, "type": "turret", "x": 285, "drop": "pierce"},
+    {"t": 47, "type": "rock", "x": 175, "s": 0.75},
+    {"t": 50.5, "type": "turret", "x": 125},
+    {"t": 50.5, "type": "rock", "x": 280, "s": 0.8},
+    {"t": 54, "type": "corvette", "x": 180},
+    {"t": 57, "type": "rock", "x": 245, "s": 0.9},
+    {"t": 60, "type": "turret", "x": 280},
+    {"t": 62.5, "type": "turret", "x": 130, "drop": "fan"},
+    {"t": 72, "type": "drone", "x": 200, "drop": "seek"},
+    {"t": 78, "type": "interceptor", "x": 90},
+    {"t": 78.5, "type": "interceptor", "x": 310},
+    {"t": 82, "type": "drone", "x": 120, "layer": 1},
+    {"t": 86, "type": "interceptor", "x": 330},
+    {"t": 86.6, "type": "interceptor", "x": 70},
+    {"t": 90, "type": "drone", "x": 280, "drop": "fan"},
+    {"t": 95, "type": "interceptor", "x": 120},
+    {"t": 95.5, "type": "interceptor", "x": 280},
+    {"t": 106, "type": "cargo", "x": -90, "drop": "pierce"}
+  ]
+}
