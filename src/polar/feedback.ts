@@ -37,9 +37,9 @@ export function sound(ev: GameEvent, audio: Audio): void {
 }
 
 const TIPS: Record<string, [text: string, sub: string]> = {
-  sub: ["Ombra sotto il ghiaccio", "Il sottomarino è vulnerabile solo quando emerge"],
-  fence: ["Barriera Tesla: sali in quota", "Oppure passa in basso quando l'arco si spegne"],
-  mine: ["Mine in alta quota", "Colpiscile da lontano: esplodono in schegge"],
+  sub: ["Shadow under the ice", "The submarine is vulnerable only when it surfaces"],
+  fence: ["Tesla barrier: climb", "Or pass below when the arc shuts off"],
+  mine: ["Mines at high altitude", "Shoot them from afar: they burst into shrapnel"],
 };
 
 const seen = new WeakMap<Engine, Set<string>>();
@@ -48,10 +48,10 @@ const seen = new WeakMap<Engine, Set<string>>();
 export function onEvent(ev: GameEvent, game: Engine, ui: Ui): void {
   switch (ev.type) {
     case "aurora":
-      ui.msg("SCARICA D'AURORA", "Scendi in bassa quota!", true);
+      ui.msg("AURORA SURGE", "Dive to low altitude!", true);
       break;
     case "gap":
-      ui.pop(ev.x, ev.y - 50, "Varco +" + Number(ev.a).toLocaleString("en-US"), "#8dffb0");
+      ui.pop(ev.x, ev.y - 50, "Gap +" + Number(ev.a).toLocaleString("en-US"), "#8dffb0");
       break;
     case "new": {
       const kind = String(ev.a);
