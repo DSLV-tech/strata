@@ -35,7 +35,7 @@ window.STRATA_POLAR = (api) => {
     land: [coast0, coast1, coast2, coast3],
     setup,
     level: {
-      name: "Fronte Polare",
+      name: "Polar Front",
       theme: "polar",
       boss: "leviathan",
       bossAt: BOSS_AT,
