@@ -39,7 +39,7 @@ window.STRATA_POLAR = (api) => {
       theme: "polar",
       boss: "leviathan",
       bossAt: BOSS_AT,
-      medal: { Argento: 27e4, Oro: 35e4 },
+      medal: { Argento: 30e4, Oro: 35e4 },
       acts,
       waves,
       masks,

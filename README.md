@@ -19,7 +19,11 @@ npm run build
 
 `build` controlla i tipi, genera `polar.js` e aggiorna l'hash di cache in `index.html`. Tutti i numeri di bilanciamento sono in `TUNE` (`src/polar/game.ts`), le ondate in `src/polar/level.ts`.
 
-`npm test` fa giocare un bot su tutti i livelli e fallisce se uno non si può completare. Richiede Playwright con Chromium.
+`npm test` fa giocare un bot su tutti e cinque i livelli e fallisce se uno non si può completare. Richiede Playwright con Chromium.
+
+Per bilanciare: `node tools/playtest.mjs 40 4 0.3` gioca 40 partite al Livello V con riflessi di 0,3 s e riporta vittorie, punteggi, atti e cause dei colpi. Il bot non cerca gli Slipstream e non sostituisce i giocatori veri: serve a confrontare i livelli tra loro.
+
+Medaglie: Bronze per il boss abbattuto, Silver e Gold a punteggio (`medal` in ogni livello, con le chiavi interne italiane usate nei salvataggi), Ace per un punteggio da Gold con 8 Slipstream e nessun colpo subito dal boss. Le soglie sono tarate sui punteggi delle vittorie del bot con riflessi tra 0,2 e 0,4 s: Gold premia all'incirca il 20-30% migliore.
 
 ## Grafica
 
