@@ -218,7 +218,7 @@ export class Renderer {
     g.useProgram(this.spr.p); g.uniform4f(this.spr.u.cam, cx, cy, zoom, 0); g.uniform1f(this.spr.u.H, H); g.bindVertexArray(this.vao); this.cur = null;
     // coast
     const dim = 1 - (sea ? 0.4 : 0.22) * this.storm; this.style(dim, dim, dim);
-    for (const l of G.land) { this.tex(this.landTex[l.tile]); this.quad(W / 2, l.y + LAND_H / 2, W, LAND_H, 0, 1, 0, 0, 1, 1); }
+    for (const l of G.land) { this.tex(this.landTex[l.tile]); this.quad(W / 2, l.y + LAND_H / 2, W, LAND_H + 3, 0, 1, 0, 0.0015, 1, 0.9985); } // slight overlap, or a line shows between tiles
     this.tex(this.cloudTex); this.style(...this.th.shade); for (const c of this.clouds) this.cloudQuad(c, c.x + 58, c.y + 82, c.s * 1.04, this.cloudA * 0.30);
     this.tex(this.atlas);
     if (beam[2] > 0) { this.style(1, 0.55, 0.18, 1); this.s('glow', p.x, p.y / 2 - 30, 330, 0, 0.20 * beam[2], p.y * 1.5); } // same light on land

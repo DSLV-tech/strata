@@ -7,12 +7,12 @@ const GORGE = [6, 7];
 export const BOSS_AT = 120;
 
 export const acts: Act[] = [
-  { t: 0, name: "Colata", land: BANKS, gap: 180, cloud: 0.3, storm: 0.1 },
-  { t: 30, name: "Acciaieria", land: BANKS, gap: 320, cloud: 0.35, storm: 0.2 },
-  { t: 60, name: "Bocche di fuoco", land: GORGE, gap: -40, cloud: 0.3, storm: 0.25 },
-  { t: 85, name: "Eruzione", land: BANKS, gap: 600, cloud: 0.7, storm: 1 },
-  { t: 111, name: "Respiro", land: [], gap: 0, cloud: 0.35, storm: 0.2, calm: true },
-  { t: BOSS_AT, name: "Il Crogiolo", land: [], gap: 0, cloud: 0.25, storm: 0.3, boss: true },
+  { t: 0, name: "Lava Flow", land: BANKS, gap: 180, cloud: 0.3, storm: 0.1 },
+  { t: 30, name: "Steelworks", land: BANKS, gap: 320, cloud: 0.35, storm: 0.2 },
+  { t: 60, name: "Fire Vents", land: GORGE, gap: -40, cloud: 0.3, storm: 0.25 },
+  { t: 85, name: "Eruption", land: BANKS, gap: 600, cloud: 0.7, storm: 1 },
+  { t: 111, name: "Breather", land: [], gap: 0, cloud: 0.35, storm: 0.2, calm: true },
+  { t: BOSS_AT, name: "The Crucible", land: [], gap: 0, cloud: 0.25, storm: 0.3, boss: true },
 ];
 
 /** "eruption" e "geyser" non sono nemici: avviano un pericolo dell'ambiente. Per i carri `x` sceglie solo la riva. */
@@ -60,14 +60,14 @@ export const waves: Wave[] = [
 ];
 
 export const bossCopy: BossCopy = {
-  name: "IL CROGIOLO",
-  win: "Il Crogiolo è spento",
-  left: "Il Crogiolo aveva ancora il",
-  tip: "Quando il calore sale, un attimo in alta quota raffredda l'aereo.",
-  alarm: ["ERUZIONE", "Attento alle bombe in alta quota"],
-  p1: ["DISTRUGGI LE CIMINIERE", "Alta quota"],
-  p2: ["COLATA IN ARRIVO", "In bassa quota resta libera una sola corsia"],
-  p3: ["NUCLEO FUSO", "La lava sale: colpisci in bassa, raffreddati in alta"],
+  name: "THE CRUCIBLE",
+  win: "The Crucible has gone cold",
+  left: "The Crucible still had",
+  tip: "When heat builds up, a moment at high altitude cools the jet.",
+  alarm: ["ERUPTION", "Watch for bombs at high altitude"],
+  p1: ["DESTROY THE SMOKESTACKS", "High altitude"],
+  p2: ["LAVA INCOMING", "Only one lane stays clear at low altitude"],
+  p3: ["MOLTEN CORE", "Lava is rising: strike low, cool off high"],
 };
 
 export const song: Song = {

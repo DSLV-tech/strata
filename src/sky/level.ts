@@ -7,12 +7,12 @@ const YARD = [6, 7];
 export const BOSS_AT = 120;
 
 export const acts: Act[] = [
-  { t: 0, name: "Mare di nuvole", land: DOCKS, gap: 260, cloud: 0.55, storm: 0 },
-  { t: 30, name: "Ponti di luce", land: DOCKS, gap: 200, cloud: 0.4, storm: 0.1 },
-  { t: 60, name: "Cantieri sospesi", land: YARD, gap: 30, cloud: 0.35, storm: 0.15 },
-  { t: 85, name: "Tempesta", land: DOCKS, gap: 700, cloud: 0.8, storm: 1 },
-  { t: 111, name: "Respiro", land: [], gap: 0, cloud: 0.45, storm: 0.15, calm: true },
-  { t: BOSS_AT, name: "La Corona", land: [], gap: 0, cloud: 0.3, storm: 0.3, boss: true },
+  { t: 0, name: "Sea of Clouds", land: DOCKS, gap: 260, cloud: 0.55, storm: 0 },
+  { t: 30, name: "Light Bridges", land: DOCKS, gap: 200, cloud: 0.4, storm: 0.1 },
+  { t: 60, name: "Hanging Shipyards", land: YARD, gap: 30, cloud: 0.35, storm: 0.15 },
+  { t: 85, name: "Storm", land: DOCKS, gap: 700, cloud: 0.8, storm: 1 },
+  { t: 111, name: "Breather", land: [], gap: 0, cloud: 0.45, storm: 0.15, calm: true },
+  { t: BOSS_AT, name: "The Crown", land: [], gap: 0, cloud: 0.3, storm: 0.3, boss: true },
 ];
 
 /** "wind" e' una corrente (`layer` = quota di arrivo), "storm" avvia i fulmini, "twin" crea la coppia. */
@@ -39,8 +39,8 @@ export const waves: Wave[] = [
   { t: 60, type: "tower", x: 200, drop: "fan" },
   { t: 65, type: "wind", x: 200, layer: 1 },
   { t: 67, type: "barge", x: 200 },
-  { t: 68, type: "shielder", x: 200 },
-  { t: 74, type: "tower", x: 200 },
+  { t: 69.5, type: "shielder", x: 200 },
+  { t: 75.5, type: "tower", x: 200 },
   { t: 78, type: "interceptor", x: 200 },
   { t: 81, type: "bridge", x: 200 },
   { t: 83, type: "drone", x: 200, layer: 1, drop: "seek" },
@@ -57,15 +57,15 @@ export const waves: Wave[] = [
 ];
 
 export const bossCopy: BossCopy = {
-  name: "LA CORONA",
-  win: "La Corona è caduta",
-  left: "La Corona aveva ancora il",
-  tip: "I raggi orizzontali e gli anelli si evitano cambiando quota, i fulmini solo spostandosi.",
-  alarm: ["TEMPESTA", "I fulmini colpiscono ogni quota"],
-  p1: ["SPEGNI I GENERATORI", "Arancio in bassa quota, viola in alta"],
-  p2: ["RAGGI ROTANTI", "Cambia quota quando ti raggiungono"],
-  p3: ["LA CORONA RICORDA", "Tornano gli attacchi dei boss precedenti"],
-  p4: ["NUCLEO SCOPERTO", "Si colpisce da ogni quota"],
+  name: "THE CROWN",
+  win: "The Crown has fallen",
+  left: "The Crown still had",
+  tip: "Dodge horizontal beams and rings by switching altitude, lightning only by moving.",
+  alarm: ["STORM", "Lightning strikes every altitude"],
+  p1: ["SHUT DOWN THE GENERATORS", "Orange at low altitude, purple at high"],
+  p2: ["ROTATING BEAMS", "Switch altitude when they reach you"],
+  p3: ["THE CROWN REMEMBERS", "The attacks of earlier bosses return"],
+  p4: ["CORE EXPOSED", "It can be hit from any altitude"],
 };
 
 export const song: Song = {

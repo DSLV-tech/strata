@@ -36,11 +36,11 @@ window.STRATA_FORGE = (api) => {
     land: [coast0, coast1, coast2, coast3],
     setup,
     level: {
-      name: "Fornace",
+      name: "The Forge",
       theme: "forge",
       boss: "crucible",
       bossAt: BOSS_AT,
-      medal: { Argento: 27e4, Oro: 35e4 },
+      medal: { Argento: 27e4, Oro: 36e4 },
       acts,
       waves,
       masks,

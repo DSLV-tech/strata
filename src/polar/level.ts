@@ -7,12 +7,12 @@ const GORGE = [6, 7];
 export const BOSS_AT = 120;
 
 export const acts: Act[] = [
-  { t: 0, name: "Banchisa", land: WIDE, gap: 160, cloud: 0.35, storm: 0.15 },
-  { t: 30, name: "Campo Tesla", land: WIDE, gap: 330, cloud: 0.3, storm: 0.25 },
-  { t: 60, name: "Gola del Ghiacciaio", land: GORGE, gap: -40, cloud: 0.3, storm: 0.3 },
-  { t: 88, name: "Tempesta d'aurora", land: WIDE, gap: 700, cloud: 0.8, storm: 1 },
-  { t: 111, name: "Respiro", land: [], gap: 0, cloud: 0.4, storm: 0.2, calm: true },
-  { t: BOSS_AT, name: "Il Leviatano", land: [], gap: 0, cloud: 0.35, storm: 0.5, boss: true },
+  { t: 0, name: "Pack Ice", land: WIDE, gap: 160, cloud: 0.35, storm: 0.15 },
+  { t: 30, name: "Tesla Field", land: WIDE, gap: 330, cloud: 0.3, storm: 0.25 },
+  { t: 60, name: "Glacier Gorge", land: GORGE, gap: -40, cloud: 0.3, storm: 0.3 },
+  { t: 88, name: "Aurora Storm", land: WIDE, gap: 700, cloud: 0.8, storm: 1 },
+  { t: 111, name: "Breather", land: [], gap: 0, cloud: 0.4, storm: 0.2, calm: true },
+  { t: BOSS_AT, name: "The Leviathan", land: [], gap: 0, cloud: 0.35, storm: 0.5, boss: true },
 ];
 
 /** "aurora" non e' un nemico: avvia una scarica che rende letale l'alta quota. */
@@ -66,14 +66,14 @@ export const waves: Wave[] = [
 ];
 
 export const bossCopy: BossCopy = {
-  name: "IL LEVIATANO",
-  win: "Il Leviatano è affondato",
-  left: "Il Leviatano aveva ancora il",
-  tip: "Il nucleo fugge dalla tua quota: preparati a cambiarla appena si chiude.",
-  alarm: ["SCARICA D'AURORA", "Scendi in bassa quota!"],
-  p1: ["DISTRUGGI LE BOBINE", "Alta quota"],
-  p2: ["IMMERSIONE", "Le crepe segnano dove colpirà"],
-  p3: ["NUCLEO SCOPERTO", "Cambia quota per inseguirlo"],
+  name: "THE LEVIATHAN",
+  win: "The Leviathan has sunk",
+  left: "The Leviathan still had",
+  tip: "The core flees your altitude: be ready to switch as soon as it closes.",
+  alarm: ["AURORA SURGE", "Dive to low altitude!"],
+  p1: ["DESTROY THE COILS", "High altitude"],
+  p2: ["SUBMERGED", "Cracks mark where it will strike"],
+  p3: ["CORE EXPOSED", "Switch altitude to chase it"],
 };
 
 export const song: Song = {

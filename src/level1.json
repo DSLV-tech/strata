@@ -1,14 +1,14 @@
 {
-  "name": "Arcipelago Spezzato",
+  "name": "Shattered Archipelago",
   "bossAt": 120,
-  "medal": {"Argento": 220000, "Oro": 320000},
+  "medal": {"Argento": 260000, "Oro": 300000},
   "boss": "arconte",
   "acts": [
-    {"t": 0, "name": "Avvicinamento", "land": [0, 1], "gap": 260, "cloud": 0.6},
-    {"t": 30, "name": "Gola Rocciosa", "land": [2, 3], "gap": -60, "cloud": 0.35},
-    {"t": 70, "name": "Fronte Nuvole", "land": [1, 0], "gap": 700, "cloud": 1},
-    {"t": 105, "name": "Respiro", "land": [], "gap": 0, "cloud": 0.6, "storm": 0.35, "calm": true},
-    {"t": 120, "name": "L'Arconte Bifase", "land": [], "gap": 0, "cloud": 0.6, "storm": 1, "boss": true}
+    {"t": 0, "name": "Approach", "land": [0, 1], "gap": 260, "cloud": 0.6},
+    {"t": 30, "name": "Rocky Gorge", "land": [2, 3], "gap": -60, "cloud": 0.35},
+    {"t": 70, "name": "Cloud Front", "land": [1, 0], "gap": 700, "cloud": 1},
+    {"t": 105, "name": "Breather", "land": [], "gap": 0, "cloud": 0.6, "storm": 0.35, "calm": true},
+    {"t": 120, "name": "The Biphase Archon", "land": [], "gap": 0, "cloud": 0.6, "storm": 1, "boss": true}
   ],
   "waves": [
     {"t": 4, "type": "corvette", "x": 150},

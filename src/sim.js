@@ -8,7 +8,7 @@ export const T = {               // tuning straight from the GDD unless noted
   fireEvery: 0.1, shotDmg: 1.5,  // 2 bolts x 10/s = 30 dps: a 45 HP corvette lasts 1.5 s
   coreHp: 620, genHp: 105,
 };
-export const SLIPS = 8; // Slipstreams needed for the Asso medal; the score thresholds live in each level
+export const SLIPS = 8; // Slipstreams needed for the Asso medal, on top of an Oro score and no hits from the boss; the score thresholds live in each level
 // Weapons found on carriers. Focused damage stays near the standard 30 dps (about 36 at level 3): they change how you fight.
 // lv: damage per bolt and [side offset, angle] of each bolt. The same weapon again adds a level, a hit removes one.
 export const WEAPONS = {
@@ -125,7 +125,7 @@ export class Game {
   finish(win) {
     this.surge = null; this.p.beam = 0;
     const s = this.score;
-    this.over = { win, t: 0, medal: !win ? null : this.slips >= SLIPS && !this.bossHit ? 'Asso' : s >= this.level.medal?.Oro ? 'Oro' : s >= this.level.medal?.Argento ? 'Argento' : 'Bronzo' };
+    this.over = { win, t: 0, medal: !win ? null : s >= this.level.medal?.Oro ? (this.slips >= SLIPS && !this.bossHit ? 'Asso' : 'Oro') : s >= this.level.medal?.Argento ? 'Argento' : 'Bronzo' };
     this.ev(win ? 'win' : 'lose');
   }
 

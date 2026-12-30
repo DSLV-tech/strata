@@ -47,18 +47,18 @@ export function sound(ev: GameEvent, audio: Audio): void {
 }
 
 const TIPS: Record<string, [text: string, sub: string]> = {
-  wind: ["Corrente: attraversala", "Azzurra ti porta in alto, verde in basso"],
-  twin: ["Caccia gemelli, uno per quota", "Se ne abbatti uno, l'altro accelera"],
-  bridge: ["Ponte di luce", "Arancio blocca la bassa quota, viola l'alta"],
-  shielder: ["Scudiere in alta quota", "Finché vive protegge chi sta sotto la cupola"],
-  tower: ["Torre a impulsi", "Cambia quota quando l'anello ti raggiunge"],
+  wind: ["Air current: fly through it", "Blue lifts you up, green takes you down"],
+  twin: ["Twin fighters, one per altitude", "Destroy one and the other speeds up"],
+  bridge: ["Light bridge", "Orange blocks low altitude, purple blocks high"],
+  shielder: ["Shielder at high altitude", "While alive, it protects everything under its dome"],
+  tower: ["Pulse tower", "Switch altitude when the ring reaches you"],
 };
 
 const MEMORY: Record<MemoryKind, [title: string, sub: string]> = {
-  wave: ["ONDA TERMICA", "Sali in quota"],
-  aurora: ["AURORA", "Scendi in bassa quota"],
-  flood: ["PIENA", "Sali in quota"],
-  pour: ["COLATA", "Resta nella corsia verde"],
+  wave: ["HEAT WAVE", "Climb"],
+  aurora: ["AURORA", "Dive to low altitude"],
+  flood: ["FLOOD", "Climb"],
+  pour: ["LAVA FLOW", "Stay in the green lane"],
 };
 
 const seen = new WeakMap<Engine, Set<string>>();
@@ -72,16 +72,16 @@ export function onEvent(ev: GameEvent, game: Engine, ui: Ui): void {
   };
   switch (ev.type) {
     case "storm":
-      ui.msg("TEMPESTA", "I fulmini colpiscono ogni quota: spostati", true);
+      ui.msg("STORM", "Lightning strikes every altitude: move", true);
       break;
     case "memory":
       ui.msg(...MEMORY[ev.a as MemoryKind], true);
       break;
     case "rage":
-      ui.pop(ev.x, ev.y - 40, "Gemello infuriato", "#ff8d76");
+      ui.pop(ev.x, ev.y - 40, "Twin enraged", "#ff8d76");
       break;
     case "block":
-      if (first("block")) ui.hint("Bersaglio protetto", 4, "Sali e abbatti lo scudiere, oppure usa il Cannone");
+      if (first("block")) ui.hint("Target shielded", 4, "Climb and destroy the shielder, or use the Cannon");
       break;
     case "new": {
       const kind = String(ev.a);

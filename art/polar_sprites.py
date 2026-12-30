@@ -30,6 +30,8 @@ _mats: dict = {}
 
 
 def mat(color, glow=0.0, rough=0.45, metal=0.25, panels=0.0):
+    """Metallo verniciato e vissuto: macchie, sporco negli incavi, spigoli consumati, giunti appena incisi.
+    Con `glow` diventa una lente: centro acceso e bordo saturo, mai un disco piatto."""
     key = (color, glow, rough, metal, panels)
     if key in _mats:
         return _mats[key]
@@ -37,38 +39,103 @@ def mat(color, glow=0.0, rough=0.45, metal=0.25, panels=0.0):
     m.use_nodes = True
     nt = m.node_tree
     b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
-    b.inputs["Base Color"].default_value = (*color, 1)
-    b.inputs["Roughness"].default_value = rough
-    b.inputs["Metallic"].default_value = metal
-    if glow:
-        b.inputs["Emission Color"].default_value = (*color, 1)
-        b.inputs["Emission Strength"].default_value = glow
-    if panels:
-        # giunti incisi fra i pannelli, piu' una leggera variazione di tono da pannello a pannello
-        geo = nt.nodes.new("ShaderNodeNewGeometry")
-        last = None
-        for k, (w, h, turn) in enumerate(((3.9, 2.3, 0.0), (5.3, 3.1, math.pi / 2))):
-            mp = nt.nodes.new("ShaderNodeMapping")
-            mp.inputs["Rotation"].default_value[2] = turn
-            mp.inputs["Location"].default_value = (0.13 + 0.4 * k, 0.07, 0)
-            br = nt.nodes.new("ShaderNodeTexBrick")
-            br.offset, br.squash, br.squash_frequency = 0.37, 0.62, 3
-            for name, v in (("Scale", 1), ("Brick Width", panels * w), ("Row Height", panels * h), ("Mortar Size", 0.0065), ("Mortar Smooth", 0.2)):
-                br.inputs[name].default_value = v
-            br.inputs["Color1"].default_value = (1.06, 1.06, 1.06, 1)
-            br.inputs["Color2"].default_value = (0.9, 0.9, 0.92, 1)
-            br.inputs["Mortar"].default_value = (0.3, 0.3, 0.34, 1)
-            nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
-            nt.links.new(mp.outputs["Vector"], br.inputs["Vector"])
-            mul = nt.nodes.new("ShaderNodeVectorMath")
-            mul.operation = "MULTIPLY"
-            nt.links.new(br.outputs["Color"], mul.inputs[0])
-            if last:
-                nt.links.new(last.outputs[0], mul.inputs[1])
+    new, link = nt.nodes.new, nt.links.new
+
+    def math_(op, x, y):
+        n = new("ShaderNodeMath")
+        n.operation = op
+        n.use_clamp = True
+        for i, v in enumerate((x, y)):
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
             else:
-                mul.inputs[1].default_value = color
-            last = mul
-        nt.links.new(last.outputs[0], b.inputs["Base Color"])
+                link(v, n.inputs[i])
+        return n.outputs[0]
+
+    def blend(kind, fac, x, y):
+        n = new("ShaderNodeMixRGB")
+        n.blend_type = kind
+        for i, v in enumerate((fac, x, y)):
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            elif isinstance(v, tuple):
+                n.inputs[i].default_value = (*v[:3], 1)
+            else:
+                link(v, n.inputs[i])
+        return n.outputs[0]
+
+    def ramp(v, lo, hi):
+        n = new("ShaderNodeMapRange")
+        n.clamp = True
+        link(v, n.inputs[0])
+        n.inputs[1].default_value, n.inputs[2].default_value = lo, hi
+        return n.outputs[0]
+
+    geo = new("ShaderNodeNewGeometry")
+    if glow:
+        # faccia rivolta alla camera = cuore caldo; di taglio = bordo scuro
+        sep = new("ShaderNodeSeparateXYZ")
+        link(geo.outputs["Normal"], sep.inputs[0])
+        k = ramp(sep.outputs[2], 0.35, 1.0)
+        hot = tuple(c * 0.55 + 0.45 for c in color)
+        col = blend("MIX", math_("POWER", k, 5.0), tuple(c * 0.45 for c in color), hot)
+        b.inputs["Base Color"].default_value = (*(c * 0.3 for c in color), 1)
+        b.inputs["Roughness"].default_value = 0.12
+        link(col, b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = min(glow, 1.0) * 0.85
+        _mats[key] = m
+        return m
+
+    def noise(scale, detail, stretch=(1, 1, 1)):
+        mp = new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = stretch
+        link(geo.outputs["Position"], mp.inputs["Vector"])
+        n = new("ShaderNodeTexNoise")
+        link(mp.outputs["Vector"], n.inputs["Vector"])
+        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = scale, detail
+        return next(o for o in n.outputs if o.name in ("Fac", "Factor"))
+
+    c = color
+    if panels:
+        obj = new("ShaderNodeTexCoord")
+        mp = new("ShaderNodeMapping")
+        mp.inputs["Location"].default_value = (0.17, 0.09, 0)
+        br = new("ShaderNodeTexBrick")
+        br.offset, br.squash, br.squash_frequency = 0.5, 0.7, 2
+        for name, v in (("Scale", 1), ("Brick Width", panels * 3.1), ("Row Height", panels * 1.9), ("Mortar Size", 0.006), ("Mortar Smooth", 0.4)):
+            br.inputs[name].default_value = v
+        br.inputs["Color1"].default_value = (1.08, 1.08, 1.08, 1)
+        br.inputs["Color2"].default_value = (0.86, 0.87, 0.90, 1)
+        br.inputs["Mortar"].default_value = (0.5, 0.5, 0.53, 1)
+        link(obj.outputs["Object"], mp.inputs["Vector"])
+        link(mp.outputs["Vector"], br.inputs["Vector"])
+        c = blend("MULTIPLY", 1.0, c, br.outputs["Color"])
+    # macchie larghe e colature lungo il senso di marcia
+    c = blend("MULTIPLY", ramp(noise(2.2, 6), 0.42, 0.72), c, (0.66, 0.65, 0.66))
+    c = blend("MULTIPLY", ramp(noise(5.0, 5, (1.6, 0.22, 1)), 0.52, 0.72), c, (0.60, 0.57, 0.54))
+    ao = new("ShaderNodeAmbientOcclusion")
+    ao.samples, ao.inputs["Distance"].default_value = 8, 0.16
+    c = blend("MULTIPLY", ramp(ao.outputs["AO"], 0.92, 0.35), c, (0.24, 0.22, 0.22))
+    # spigoli: dove la normale smussata si stacca da quella vera la vernice e' saltata
+    bv = new("ShaderNodeBevel")
+    bv.samples, bv.inputs["Radius"].default_value = 6, 0.035
+    dot = new("ShaderNodeVectorMath")
+    dot.operation = "DOT_PRODUCT"
+    link(bv.outputs[0], dot.inputs[0])
+    link(geo.outputs["Normal"], dot.inputs[1])
+    worn = math_("MULTIPLY", ramp(dot.outputs["Value"], 0.995, 0.90), ramp(noise(9.0, 6), 0.40, 0.58))
+    lum = sum(color) / 3
+    c = blend("MIX", math_("MULTIPLY", worn, 0.8), c, tuple(min(1, x * 0.6 + lum * 0.5 + 0.16) for x in color))
+    link(c, b.inputs["Base Color"])
+    r = new("ShaderNodeMapRange")
+    link(noise(7.0, 5), r.inputs[0])
+    r.inputs[3].default_value, r.inputs[4].default_value = max(0.08, rough - 0.16), min(1, rough + 0.24)
+    link(r.outputs[0], b.inputs["Roughness"])
+    b.inputs["Metallic"].default_value = metal
+    bump = new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = 0.10, 0.02
+    link(noise(16.0, 4), bump.inputs["Height"])
+    link(bump.outputs[0], b.inputs["Normal"])
     _mats[key] = m
     return m
 
@@ -306,6 +373,39 @@ def mine():
     ball(0, 0, 0.76, 0.17, mat((1.0, 0.12, 0.70), 1.4), 0.6)
 
 
+def loft(sections, m, x=0.0, squash=1.0, n=28):
+    """Fusoliera curva: sezioni ellittiche (y, mezza larghezza, quota, mezza altezza) dalla prua alla coda."""
+    v, f = [], []
+    for y, w, z, h in sections:
+        for i in range(n):
+            a = i / n * math.tau
+            c, k = math.cos(a), math.sin(a)
+            e = squash
+            v.append((x + w * math.copysign(abs(c) ** e, c), y, z + h * math.copysign(abs(k) ** e, k)))
+    for j in range(len(sections) - 1):
+        for i in range(n):
+            q = (j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i)
+            f.append(q[::-1])
+    f += [tuple(range(n)), tuple(range((len(sections) - 1) * n, len(sections) * n))[::-1]]
+    me = bpy.data.meshes.new("l")
+    me.from_pydata(v, [], f)
+    me.update()
+    for p in me.polygons:
+        p.use_smooth = len(p.vertices) == 4
+    o = bpy.data.objects.new("l", me)
+    bpy.context.collection.objects.link(o)
+    sub = o.modifiers.new("s", "SUBSURF")
+    sub.levels = sub.render_levels = 2
+    bpy.context.view_layer.objects.active = o
+    o.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    o.select_set(False)
+    return finish(o, m, 0)
+
+
 SPRITES = {
     "lev_hull": (leviathan, 900, 420),
     "lev_coil": (coil, 192, 192),
@@ -345,7 +445,7 @@ def render(name, sprites=None, out=OUT):
         bg.inputs[1].default_value = 0.6
     r = sc.render
     r.engine = "CYCLES"
-    sc.cycles.samples = 32
+    sc.cycles.samples = 40
     sc.cycles.use_denoising = True
     sc.cycles.max_bounces = 4
     r.film_transparent = True
@@ -361,11 +461,11 @@ def render(name, sprites=None, out=OUT):
 
 
 def ink(src, dst, size):
-    """Contorno scuro da 2 px come negli altri livelli, poi riduzione a dimensione finale."""
+    """Contorno scuro sottile (1,5 px) che stacca il mezzo dal fondo, poi riduzione a dimensione finale."""
     a = np.asarray(Image.open(src).convert("RGBA")).astype(np.float32) / 255
     al = a[..., 3]
     d = ndimage.distance_transform_edt(al < 0.5)
-    line = np.clip(5.0 - d, 0, 1)
+    line = np.clip(3.2 - d, 0, 1)
     out_a = np.maximum(al, line)
     rgb = a[..., :3] * al[..., None] + np.array([0.02, 0.035, 0.055]) * (1 - al[..., None])
     im = Image.fromarray((np.dstack([rgb, out_a]).clip(0, 1) * 255).astype(np.uint8), "RGBA")

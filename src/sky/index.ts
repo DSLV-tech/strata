@@ -35,11 +35,11 @@ window.STRATA_SKY = (api) => {
     land: [coast0, coast1, coast2, coast3],
     setup,
     level: {
-      name: "Cittadella del Cielo",
+      name: "Sky Citadel",
       theme: "sky",
       boss: "crown",
       bossAt: BOSS_AT,
-      medal: { Argento: 26e4, Oro: 34e4 },
+      medal: { Argento: 26e4, Oro: 32e4 },
       acts,
       waves,
       masks,

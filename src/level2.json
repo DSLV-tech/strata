@@ -5,12 +5,12 @@
   "boss": "guardian",
   "theme": "canyon",
   "acts": [
-    {"t": 0, "name": "Ingresso", "land": [4, 5], "gap": 0, "cloud": 0.35},
-    {"t": 30, "name": "Prima diga", "land": [5, 4], "gap": 0, "cloud": 0.35},
-    {"t": 60, "name": "Le Strettoie", "land": [6, 7], "gap": 0, "cloud": 0.25},
-    {"t": 90, "name": "Tempesta di sabbia", "land": [4, 5], "gap": 0, "cloud": 1, "storm": 1},
-    {"t": 110, "name": "Respiro", "land": [5, 4], "gap": 0, "cloud": 0.35, "storm": 0.15, "calm": true},
-    {"t": 120, "name": "Il Guardiano della Diga", "land": [4, 5], "gap": 0, "cloud": 0.3, "boss": true}
+    {"t": 0, "name": "Entry", "land": [4, 5], "gap": 0, "cloud": 0.35},
+    {"t": 30, "name": "First Dam", "land": [5, 4], "gap": 0, "cloud": 0.35},
+    {"t": 60, "name": "The Narrows", "land": [6, 7], "gap": 0, "cloud": 0.25},
+    {"t": 90, "name": "Sandstorm", "land": [4, 5], "gap": 0, "cloud": 1, "storm": 1},
+    {"t": 110, "name": "Breather", "land": [5, 4], "gap": 0, "cloud": 0.35, "storm": 0.15, "calm": true},
+    {"t": 120, "name": "The Dam Guardian", "land": [4, 5], "gap": 0, "cloud": 0.3, "boss": true}
   ],
   "waves": [
     {"t": 4, "type": "heli", "x": 200},

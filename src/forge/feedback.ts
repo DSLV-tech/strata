@@ -60,12 +60,12 @@ export function sound(ev: GameEvent, audio: Audio): void {
 }
 
 const TIPS: Record<string, [text: string, sub: string]> = {
-  tank: ["Carro lanciafiamme", "Spostati di lato quando la canna si accende"],
-  drill: ["Trivella sotto la crosta", "Emerge davanti a te: solo allora puoi colpirla"],
-  stack: ["Ciminiera: soffia in alta quota", "Passale sopra quando si spegne, o abbattila da sotto"],
-  bridge: ["Ponte mobile: sali in quota", "Oppure passa nel varco: vale di più"],
-  bomber: ["Bombardiere in alta quota", "Le bombe cadono sotto la sua pancia"],
-  geyser: ["Geyser sul fiume", "Gli anelli segnano dove la lava esplode"],
+  tank: ["Flame tank", "Move aside when the barrel lights up"],
+  drill: ["Drill under the crust", "It surfaces ahead of you: only then can you hit it"],
+  stack: ["Smokestack: it blasts high altitude", "Fly over when it stops, or destroy it from below"],
+  bridge: ["Moving bridge: climb", "Or fly through the gap for more points"],
+  bomber: ["Bomber at high altitude", "Bombs fall right beneath it"],
+  geyser: ["Geysers on the river", "Rings mark where the lava erupts"],
 };
 
 const seen = new WeakMap<Engine, Set<string>>();
@@ -79,20 +79,20 @@ export function onEvent(ev: GameEvent, game: Engine, ui: Ui): void {
   };
   switch (ev.type) {
     case "eruption":
-      ui.msg("ERUZIONE", "Bombe e cenere in alta quota", true);
+      ui.msg("ERUPTION", "Bombs and ash at high altitude", true);
       break;
     case "gap":
-      ui.pop(ev.x, ev.y - 50, "Varco +" + Number(ev.a).toLocaleString("en-US"), "#8dffb0");
+      ui.pop(ev.x, ev.y - 50, "Gap +" + Number(ev.a).toLocaleString("en-US"), "#8dffb0");
       break;
     case "hot":
-      if (first("hot")) ui.hint("Aereo surriscaldato: sali in quota", 5, "In alta quota si raffredda in un attimo");
-      else ui.pop(ev.x, ev.y - 60, "Calore alto", "#ffb03d");
+      if (first("hot")) ui.hint("Jet overheated: climb", 5, "It cools in moments at high altitude");
+      else ui.pop(ev.x, ev.y - 60, "Heat rising", "#ffb03d");
       break;
     case "overheat":
-      ui.pop(ev.x, ev.y - 60, "Surriscaldato", "#ff8d76");
+      ui.pop(ev.x, ev.y - 60, "Overheated", "#ff8d76");
       break;
     case "pour":
-      if (first("pour")) ui.hint("Entra nella corsia verde", 3, "Oppure sali in quota");
+      if (first("pour")) ui.hint("Get into the green lane", 3, "Or climb");
       break;
     case "new": {
       const kind = String(ev.a);
