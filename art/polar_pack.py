@@ -49,35 +49,42 @@ def pack(items):
     return pos
 
 
-def main():
-    os.makedirs(DST, exist_ok=True)
+def crop_rock(im, size):
+    """Ritaglio sulla parte emersa: il raggio di collisione e' tarato sul bordo visibile."""
+    solid = Image.fromarray((np.asarray(im)[..., 3] > 200).astype(np.uint8) * 255).getbbox()
+    cx, cy, half = (solid[0] + solid[2]) / 2, (solid[1] + solid[3]) / 2, max(solid[2] - solid[0], solid[3] - solid[1]) / 2 + 9
+    return im.crop(tuple(round(v) for v in (cx - half, cy - half, cx + half, cy + half))).resize((size, size), Image.LANCZOS)
+
+
+def build(script, player, paint, rock, rock_size, out=OUT, dst=DST, alias=None):
+    os.makedirs(dst, exist_ok=True)
     skip = ("coast", "_")
-    items = {f[:-4]: Image.open(os.path.join(OUT, f)).convert("RGBA") for f in sorted(os.listdir(OUT)) if f.endswith(".png") and not f.startswith(skip)}
-    for k in [k for k in items if k.startswith("berg")]:
-        # ritaglio sul ghiaccio emerso: il raggio di collisione e' tarato sul bordo visibile
-        solid = Image.fromarray((np.asarray(items[k])[..., 3] > 200).astype(np.uint8) * 255).getbbox()
-        cx, cy, half = (solid[0] + solid[2]) / 2, (solid[1] + solid[3]) / 2, max(solid[2] - solid[0], solid[3] - solid[1]) / 2 + 9
-        items[k] = items[k].crop(tuple(round(v) for v in (cx - half, cy - half, cx + half, cy + half))).resize((186, 186), Image.LANCZOS)
-    items["player_ice"] = recolor(Image.open(os.path.join(HERE, "player_base.png")))
+    items = {f[:-4]: Image.open(os.path.join(out, f)).convert("RGBA") for f in sorted(os.listdir(out)) if f.endswith(".png") and not f.startswith(skip)}
+    for k in [k for k in items if k.startswith(rock)]:
+        items[k] = crop_rock(items[k], rock_size)
+    items[player] = paint(Image.open(os.path.join(HERE, "player_base.png")))
     pos = pack(items)
     strip = Image.new("RGBA", STRIP)
     for name, (x, y, _, _) in pos.items():
         strip.paste(items[name], (x, y))
-    strip.save(os.path.join(DST, "strip.webp"), quality=90, method=6)
+    strip.save(os.path.join(dst, "strip.webp"), quality=90, method=6)
     masks = []
     for i in range(4):
-        Image.open(os.path.join(OUT, "coast%d.png" % i)).save(os.path.join(DST, "coast%d.webp" % i), quality=80, method=6)
-        masks.append(json.load(open(os.path.join(OUT, "mask%d.json" % i))))
+        Image.open(os.path.join(out, "coast%d.png" % i)).save(os.path.join(dst, "coast%d.webp" % i), quality=80, method=6)
+        masks.append(json.load(open(os.path.join(out, "mask%d.json" % i))))
+    for name, src in (alias or {}).items():
+        pos[name] = pos[src]
     rects = ",\n".join('  %s: [%d, %d, %d, %d]' % (n, x, y + TOP, w, h) for n, (x, y, w, h) in sorted(pos.items()))
     # le righe della maschera sono binarie: in esadecimale occupano un quarto
     rows = ",\n".join('  "%s"' % "".join("%010x" % int(r, 2) for r in m) for m in masks)
-    with open(os.path.join(DST, "..", "art.ts"), "w") as f:
-        f.write('// Generato da art/polar_pack.py: non modificare a mano.\nimport type { SpriteRect } from "./engine";\n\n'
+    engine = "./engine" if "polar" in script else "../polar/engine"
+    with open(os.path.join(dst, "..", "art.ts"), "w") as f:
+        f.write('// Generato da art/%s: non modificare a mano.\nimport type { SpriteRect } from "%s";\n\n'
                 "export const sprites = {\n%s,\n} satisfies Record<string, SpriteRect>;\n\n"
-                "/** 80 righe da 40 celle (10 unita' l'una), 10 cifre esadecimali per riga. */\nexport const coastMasks: readonly string[] = [\n%s,\n];\n" % (rects, rows))
+                "/** 80 righe da 40 celle (10 unita' l'una), 10 cifre esadecimali per riga. */\nexport const coastMasks: readonly string[] = [\n%s,\n];\n" % (script, engine, rects, rows))
     print({n: p for n, p in pos.items()})
-    print({f: os.path.getsize(os.path.join(DST, f)) // 1024 for f in os.listdir(DST)})
+    print({f: os.path.getsize(os.path.join(dst, f)) // 1024 for f in os.listdir(dst)})
 
 
 if __name__ == "__main__":
-    main()
+    build("polar_pack.py", "player_ice", recolor, "berg", 186)

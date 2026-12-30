@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>STRATA</title>
+<meta name="claude:search" content="STRATA is a vertical arcade shoot 'em up played in the browser on phone or desktop. The player flies a blue fighter over a tropical archipelago and switches between low and high altitude to dodge fire, absorb bullets with a Slipstream and charge a Thermal Cannon, up to a two-layer boss fortress. Pre-rendered 2.5D sprites, five three-minute levels (sea, canyon, polar ice, volcanic foundry, sky citadel), a short training flight, Italian menus.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07141d">
+<meta name="description" content="Sparatutto arcade a due quote: cambia altitudine, assorbi i colpi e scatena il Cannone Termico.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STRATA">
+<meta property="og:description" content="Sparatutto arcade a due quote: cambia altitudine, assorbi i colpi e scatena il Cannone Termico.">
+<meta property="og:url" content="https://dslv-tech.github.io/strata/">
+<meta property="og:image" content="https://dslv-tech.github.io/strata/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il logo STRATA e il caccia blu che colpisce la fortezza L'Arconte Bifase con il Cannone Termico">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <symbol id="i-bolt" viewBox="0 0 40 40"><path d="M23 3 9 23h9l-3 14 16-21h-9z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 20 22"><path d="M10 1 19 4v7c0 5-4 8-9 10C5 19 1 16 1 11V4z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 20 20"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="M13 3 5 10l8 7v-4.5L10 10l3-2.5z"/></symbol>
+  <symbol id="i-fan" viewBox="0 0 20 20"><path d="M10 18V2M8 18 2 5M12 18l6-13"/></symbol>
+  <symbol id="i-pierce" viewBox="0 0 20 20"><path d="M10 19V2M5 7l5-5 5 5M3 13h14"/></symbol>
+  <symbol id="i-seek" viewBox="0 0 20 20"><path d="M10 1v5M10 14v5M1 10h5M14 10h5M10 5a5 5 0 1 0 .01 0z"/></symbol>
+</defs></svg>
+<main id="stage">
+  <canvas id="cv" aria-label="Campo di gioco"></canvas>
+  <div id="edge"></div>
+  <section id="hud" hidden>
+    <div class="tl"><img id="word" alt="STRATA"><p class="sc"><small>SCORE</small><span id="score">0</span></p><p class="co"><small>COMBO</small><b id="combo">x1.0</b><svg id="trend" viewBox="0 0 12 12"><path class="up" d="M6 1 11 8H1z"/><path class="eq" d="M2 2h3v8H2zM7 2h3v8H7z"/><path class="dn" d="M6 11 1 4h10z"/></svg></p></div>
+    <div class="alt"><p>ALTITUDE</p><div><span class="lo">LOW<small>SURFACE</small></span><em></em><span class="hi">HIGH<small>CLOUDS</small></span></div></div>
+    <div class="tr"><p>THERMAL CANNON <span id="heat">0%</span></p><div class="bar hot" id="heatbar"><u></u></div><small id="heatst">CHARGING</small></div>
+    <button id="bpause" aria-label="Pausa"><svg><use href="#i-pause"/></svg></button>
+    <div class="prog" id="prog"><u></u><b></b></div>
+    <div class="boss" id="boss" hidden><p id="bossn"></p><div class="bar gen"><u id="g0"></u></div><div class="bar core"><u id="g2"></u></div><div class="bar gen"><u id="g1"></u></div></div>
+    <div class="bl"><p id="arm" hidden><svg viewBox="0 0 20 20"><use id="armi"/></svg><span id="armn"></span><i></i><i></i><i></i></p><p><span id="pips"><svg><use href="#i-shield"/></svg><svg><use href="#i-shield"/></svg><svg><use href="#i-shield"/></svg></span>SHIELD <span id="shield">100%</span></p><div class="bar cold seg" id="shbar"><u></u></div></div>
+    <div class="br"><p id="slipst">SLIPSTREAM READY</p><div class="bar cold" id="slbar"><u></u></div></div>
+    <div id="msg" role="status"></div><div id="hint"></div><div id="slip"></div><div id="pops"></div>
+    <button id="bheat" class="pad" aria-label="Cannone Termico"><span><svg><use href="#i-bolt"/></svg><b id="heatn">0%</b></span></button>
+    <button id="bshift" class="pad" aria-label="Cambia quota"><svg viewBox="0 0 40 34"><path class="u" d="M20 3 36 21H25v10H15V21H4z"/><path class="d" d="M20 31 4 13h11V3h10v10h11z"/></svg>SHIFT</button>
+    <button id="bskip" hidden>Salta</button>
+  </section>
+  <section id="menu">
+    <div class="v" data-v="title"><img id="logo" alt="STRATA, Altitude Arcade Shooter"><div class="lvl"><div class="pick" role="radiogroup" aria-label="Livello"><label><input type="radio" name="lv" aria-label="Livello I"><span>I</span></label><label><input type="radio" name="lv" aria-label="Livello II"><span>II</span></label><label><input type="radio" name="lv" aria-label="Livello III"><span>III</span></label><label><input type="radio" name="lv" aria-label="Livello IV"><span>IV</span></label><label><input type="radio" name="lv" aria-label="Livello V"><span>V</span></label></div><b id="lvn">Arcipelago Spezzato</b><p id="best"></p></div><button class="big" id="go" disabled>Carico…</button><button class="mid" data-do="train">Addestramento<small id="trainn">Prova Slipstream e Cannone Termico</small></button><nav><button data-v-to="help">Comandi</button><button data-v-to="opt">Opzioni</button></nav></div>
+    <div class="v" data-v="pause"><h2>Pausa</h2><button class="big" data-do="resume">Riprendi</button><button class="mid" data-do="restart">Ricomincia</button><nav><button data-v-to="help">Comandi</button><button data-v-to="opt">Opzioni</button><button data-do="title">Esci</button></nav></div>
+    <div class="v" data-v="over"><div id="medal"><svg viewBox="0 0 100 100"><path class="w" d="M4 30 30 38v24L14 50zM96 30 70 38v24l16-12z"/><path class="m" d="M50 8 84 27v40L50 92 16 67V27z"/><path class="n" d="M50 26l7 17h17L60 54l5 18-15-11-15 11 5-18-14-11h17z"/></svg></div><h2 id="endt"></h2><p id="ends"></p><div id="reach"><div class="prog"><u></u><b></b></div></div><p class="total" id="total"></p><p id="rec"></p><dl id="stats"></dl><p id="tip"></p><button class="big" data-do="next" id="next" hidden></button><button class="big" data-do="restart" id="again">Rigioca</button><nav><button data-do="train">Addestramento</button><button data-do="title">Titolo</button></nav></div>
+    <div class="v" data-v="finale"><h2 id="campt"></h2><p id="camps"></p><ol id="camp"></ol><p class="total" id="sum"></p><p id="sumt">Punteggio totale dei record</p><button class="big" data-do="title">Titolo</button><button class="mid" data-do="restart">Rigioca la Corona</button></div>
+    <div class="v" data-v="help"><h2>Comandi</h2><ul id="help"></ul><button class="mid" data-do="back">Indietro</button></div>
+    <div class="v" data-v="opt"><h2>Opzioni</h2><div class="opts">
+      <label>Suono<input type="checkbox" role="switch" id="o-sound"></label><label>Fuoco automatico<input type="checkbox" role="switch" id="o-auto"></label><label>Doppio tap per cambiare quota<input type="checkbox" role="switch" id="o-dbl"></label><label>Pulsanti a sinistra<input type="checkbox" role="switch" id="o-left"></label><label>Vibrazione dello schermo<input type="checkbox" role="switch" id="o-shake"></label><label>Luci e calore avanzati<input type="checkbox" role="switch" id="o-fx"></label><label>Lampi luminosi<input type="checkbox" role="switch" id="o-flash"></label>
+    </div><button class="mid" data-do="back">Indietro</button></div>
+  </section>
+  <div id="count" hidden></div>
+</main>
+<script>/*JS*/</script>
+</body>
+</html>

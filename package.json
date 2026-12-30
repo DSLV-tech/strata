@@ -3,12 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "tsc --noEmit",
-    "build": "tsc --noEmit && node tools/build.mjs",
-    "test": "node tools/playtest.mjs"
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "node --test test/*.test.js",
+    "playtest": "node tools/playtest.mjs"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2",
+    "@fontsource/saira-condensed": "^6.0.1",
+    "esbuild": "^0.25.0",
     "typescript": "^7.1.2"
   }
 }

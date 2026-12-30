@@ -319,8 +319,8 @@ SPRITES = {
 }
 
 
-def render(name):
-    fn, w, h = SPRITES[name]
+def render(name, sprites=None, out=OUT):
+    fn, w, h = (sprites or SPRITES)[name]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     _mats.clear()
     sc = bpy.context.scene
@@ -353,10 +353,10 @@ def render(name):
     r.resolution_x, r.resolution_y, r.resolution_percentage = w * 2, h * 2, 100
     r.image_settings.file_format = "PNG"
     r.image_settings.color_mode = "RGBA"
-    raw = os.path.join(OUT, "_" + name + ".png")
+    raw = os.path.join(out, "_" + name + ".png")
     r.filepath = raw
     bpy.ops.render.render(write_still=True)
-    ink(raw, os.path.join(OUT, name + ".png"), (w, h))
+    ink(raw, os.path.join(out, name + ".png"), (w, h))
     os.remove(raw)
 
 

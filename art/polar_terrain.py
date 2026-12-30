@@ -120,14 +120,14 @@ def compose(rgb, land, reach):
     return np.dstack([c.clip(0, 1), out])
 
 
-def save(px, name, size=None):
+def save(px, name, size=None, out=OUT):
     im = Image.fromarray((px.clip(0, 1) * 255).astype(np.uint8), "RGBA")
     if size:
         im = im.resize(size, Image.LANCZOS)
-    im.save(os.path.join(OUT, name + ".png"))
+    im.save(os.path.join(out, name + ".png"))
 
 
-def coast(seed, left, right):
+def coast(seed, left, right, skin=ice, shore=compose):
     """Tessera autonoma: le due sponde si assottigliano agli estremi, come nell'Arcipelago.
 
     left/right: (y 0..1, sporgenza in unita' di gioco) dei promontori.
@@ -157,8 +157,8 @@ def coast(seed, left, right):
     # distanza dalla riva in px, positiva sulla terra
     m = land > 0
     sd = ndimage.distance_transform_edt(m) - ndimage.distance_transform_edt(~m)
-    rgb, _ = ice(rng, sd, 64)
-    return compose(rgb, sd, 26), sd
+    rgb, _ = skin(rng, sd, 64)
+    return shore(rgb, sd, 26), sd
 
 
 def mask(sd):
@@ -173,7 +173,7 @@ def mask(sd):
     return rows
 
 
-def berg(seed):
+def berg(seed, skin=ice, shore=compose):
     rng = np.random.default_rng(seed)
     n = 460
     y, x = np.mgrid[0:n, 0:n].astype(np.float32) - n / 2
@@ -188,8 +188,8 @@ def berg(seed):
     land = np.minimum(land, 214 - np.maximum(np.abs(x), np.abs(y)))
     m = land > 0
     sd = ndimage.distance_transform_edt(m) - ndimage.distance_transform_edt(~m)
-    rgb, _ = ice(rng, sd * 1.5, 66 + 26 * np.cos(a - ang[0]), False)
-    return compose(rgb, sd, 15)
+    rgb, _ = skin(rng, sd * 1.5, 66 + 26 * np.cos(a - ang[0]), False)
+    return shore(rgb, sd, 15)
 
 
 COASTS = [
