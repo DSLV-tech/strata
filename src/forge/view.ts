@@ -4,6 +4,9 @@ import { Drill, isForge, plumeOn, Tank, TUNE } from "./game";
 import { ASH_FS, LAVA_FS, POUR_FS } from "./shaders";
 
 const W = 400;
+/** Scafo del boss: larghezza in unita' e scarto verso il basso, perche' la testa sporge oltre il centro. */
+const HULL = 374;
+const HULL_Y = 12;
 const PURPLE = [0.8, 0.35, 1] as const;
 const GREEN = [0.25, 1, 0.45] as const;
 
@@ -214,12 +217,13 @@ function boss(r: Renderer, b: Crucible, time: number, z: number): void {
   const d = b.st === "dying" ? Math.max(0.4, 1 - b.t / 5) : 1;
   const dim = d * (1 - 0.25 * z);
   r.style(0.02, 0.01, 0.01);
-  r.s("cru_hull", b.x + 10, b.y + 16, 350, 0, 0.55);
+  r.s("cru_hull", b.x + 10, b.y + HULL_Y + 16, HULL, 0, 0.55);
   r.style(dim, dim, dim);
-  r.s("cru_hull", b.x, b.y, 350);
-  // canali di colata e finestre pulsano con la pressione
+  r.s("cru_hull", b.x, b.y + HULL_Y, HULL);
+  // occhi e fauci del toro pulsano con la pressione
   r.style(1, 0.45, 0.08, 1);
-  for (const s of [-1, 1]) r.s("glow", b.x + s * 24, b.y + 60, 30, -s * 0.12, (0.4 + 0.25 * Math.sin(time * 5 + s)) * d, 74);
+  for (const s of [-1, 1]) r.s("glow", b.x + s * 13, b.y + 78, 24, 0, (0.4 + 0.2 * Math.sin(time * 5)) * d);
+  r.s("glow", b.x, b.y + 102, 46, 0, (0.4 + 0.25 * Math.sin(time * 5 + 1)) * d, 34);
   const q = { x: b.x, y: b.y + 22 };
   const open = b.st === "p3" || b.st === "dying";
   const hit = b.st === "p2" || b.st === "p3";
@@ -321,8 +325,9 @@ export function createTheme(api: EngineApi): { theme: Theme; setup(r: Renderer):
         else if (e.type === "tank") tank(r, e, time, z);
         else if (e.type === "bomber" || e.type === "hauler") r.shadow(e.type, e.x, e.y, 90, 0, 1);
       }
-      if (g.boss && !g.over?.win) boss(r, g.boss, time, z);
+      // la colata esce da sotto lo scafo
       if (g.pour && g.boss && pour) drawPour(r, pour, g.pour, g.boss, time, z);
+      if (g.boss && !g.over?.win) boss(r, g.boss, time, z);
       for (const e of g.en.items) if (e.on && e.type === "bridge") bridge(r, e, z);
       for (const b of g.blasts) if (b.layer === 0) (b.t < 0 ? mark : burst)(r, b, time, z);
     },

@@ -223,7 +223,7 @@ export class Renderer {
     this.tex(this.atlas);
     if (beam[2] > 0) { this.style(1, 0.55, 0.18, 1); this.s('glow', p.x, p.y / 2 - 30, 330, 0, 0.20 * beam[2], p.y * 1.5); } // same light on land
     // boss shadow arrives before the boss does
-    if (sea && G.act >= 3 && !G.over?.win) { const by = B ? B.y + 40 : -230 + Math.min(1, (G.time - G.level.acts[3].t) / 15) * 190; this.style(0, 0.02, 0.04); this.s('boss_hull', B ? B.x + 24 : 224, by + 30, 350, 0, 0.34); }
+    if (sea && G.act >= 3 && !G.over?.win) { const by = B ? B.y + 40 : -230 + Math.min(1, (G.time - G.level.acts[3].t) / 15) * 190; this.style(0, 0.02, 0.04); this.s('boss_hull', B ? B.x + 24 : 224, by + 34, 405, 0, 0.34); }
 
     this.lowWorld(G, t, pz);
     this.explosions(simDt, G, 0);
@@ -366,8 +366,8 @@ export class Renderer {
       else { this.style(layer ? 0.8 : 1, layer ? 0.15 : 0.38, layer ? 1 : 0.02, 1, sat); this.s('glow', b.x, b.y, 30 + Math.sin(t * 18 + b.x) * 3, 0, 0.55 * a); this.style(1, 1, 1, 0.12, sat); this.s(layer ? 'b_high' : 'b_low', b.x, b.y, (layer ? 18 : 19) * k, r, a, (layer ? 40 : 31) * k); } }
   }
   bossHull(G, t, pz) {
-    const B = G.boss; if (G.over?.win) return; const d = B.st === 'dying' ? 1 - B.t / 5 : 1, x = B.x, y = B.y; this.style(d, d, d); this.s('boss_hull', x, y, 330);
-    this.style(0.1, 0.7, 1, 1); for (const [ox, oy, s] of [[-52, -52, 60], [52, -52, 60], [-132, -38, 48], [132, -38, 48]]) this.s('glow', x + ox, y + oy, s + Math.sin(t * 9 + ox) * 7, 0, 0.55);
+    const B = G.boss; if (G.over?.win) return; const d = B.st === 'dying' ? 1 - B.t / 5 : 1, x = B.x, y = B.y; this.style(d, d, d); this.s('boss_hull', x, y + 4, 382);
+    this.style(1, 0.5, 0.12, 1); for (const [ox, oy, s] of [[-52, -51, 48], [52, -51, 48], [-130, -38, 40], [130, -38, 40]]) this.s('glow', x + ox, y + oy, s + Math.sin(t * 9 + ox) * 7, 0, 0.55);
     for (let k = 0; k < 2; k++) { const q = G.part(k), live = B.gens[k] > 0, act = live && (B.st === 'p1' || B.st === 'enter'); const dz = Math.min(1, pz) * 0.45; this.style(1 - dz, 1 - dz, 1 - dz, 0, 1 - dz, B.flash[k] > 0 ? 0.55 : 0); this.s(live ? 'boss_gen' : 'boss_gen_dead', q.x, q.y, 62, live ? t * (k ? -0.9 : 0.9) : 0);
       if (act) { this.style(1, 0.5, 0.1, 1); this.s('glow', q.x, q.y, 80 + Math.sin(t * 8) * 10, 0, 0.6 * (1 - pz * 0.5)); } else if (!live && Math.random() < 0.12) this.spark(q.x, q.y, 1, 14, 1.2, 38, 0.25, 0.25, 0.27, 'smoke'); }
     const q = G.part(2), o = B.open, dz = (1 - pz) * 0.4; this.style(1 - dz, 1 - dz, 1 - dz, 0, 1 - dz, B.flash[2] > 0 ? 0.55 : 0); this.s(o ? 'boss_core_open' : 'boss_core', q.x, q.y, 62, o ? t * 0.7 : 0); if (o) { this.style(0.85, 0.25, 1, 1); this.s('glow', q.x, q.y, 110 + Math.sin(t * 11) * 14, 0, 0.75); }

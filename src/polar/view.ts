@@ -1,9 +1,12 @@
+import { sprites } from "./art";
 import type { Enemy, EngineApi, GameEvent, Program, Renderer, Theme } from "./engine";
 import type { Leviathan, PolarEngine, Vent } from "./game";
 import { fenceLive, isPolar, SubState, TUNE } from "./game";
 import { AURORA_FS, ICE_FS } from "./shaders";
 
 const W = 400;
+/** Lo scafo misura 350 unita' ogni 900 pixel: le chele sporgono oltre. */
+const HULL = sprites.lev_hull[2] / 900;
 const MINT = [0.35, 1, 0.75] as const;
 const VIOLET = [0.8, 0.4, 1] as const;
 
@@ -134,9 +137,9 @@ function hull(r: Renderer, b: Leviathan, time: number, z: number, won: boolean):
   const part = (dx: number): number => x + (dx * size) / 350;
   const py = y + TUNE.boss.partY;
   r.style(0.01, 0.02, 0.04);
-  r.s("lev_hull", x + 12, y + 18, size, 0, 0.42 * up);
+  r.s("lev_hull", x + 12, y + 18, size * HULL, 0, 0.42 * up);
   r.style(dying, dying, dying, 0, 1, b.st === "enter" ? 0.6 * b.depth : 0);
-  r.s("lev_hull", x, y, size, 0, up);
+  r.s("lev_hull", x, y, size * HULL, 0, up);
   r.style(0.1, 0.8, 1, 1);
   for (const s of [-1, 1]) r.s("glow", part(s * 52), y - 7, 46 + Math.sin(time * 7 + s) * 6, 0, 0.6 * up);
 
@@ -228,7 +231,7 @@ export function createTheme(api: EngineApi): { theme: Theme; setup(r: Renderer):
       const b = g.boss;
       if (b && b.depth > 0.02 && !g.over?.win) {
         r.style(0, 0.02, 0.05);
-        r.s("lev_hull", b.x, b.y, 316, 0, 0.62 * b.depth);
+        r.s("lev_hull", b.x, b.y, 316 * HULL, 0, 0.62 * b.depth);
         r.style(0.1, 0.8, 1, 1);
         for (const s of [-1, 1]) r.s("glow", b.x + s * 48, b.y - 6, 70, 0, 0.35 * b.depth);
         if (b.st === "enter") cracks(r, b.x, b.y, 190, Math.min(1, b.t / 1.9), 4, false);

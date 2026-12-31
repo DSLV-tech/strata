@@ -1,5 +1,6 @@
 // Rigenera assets/title/1..5.webp: i boss dei cinque livelli, fotografati nel motore vero.
 // Uso: npm run build, poi node tools/title-art.mjs   (richiede Playwright con Chromium)
+// Con dei numeri rifa' solo quei livelli: node tools/title-art.mjs 2
 import { readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
@@ -16,11 +17,15 @@ const server = createServer(async (q, res) => {
   }
 });
 await new Promise((ok) => server.listen(0, ok));
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+// in software il fondale di lava non finisce in tempo: sul Mac si usa la scheda grafica
+const angle = process.platform === "darwin" ? ["--use-angle=metal"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+const browser = await chromium.launch({ args: ["--use-gl=angle", ...angle] });
 // centro verticale del boss, in unita' di gioco
 const centers = [165, 150, 155, 150, 152];
+const only = process.argv.slice(2).map(Number);
 await Promise.all(
   centers.map(async (cy, lv) => {
+    if (only.length && !only.includes(lv + 1)) return;
     const page = await browser.newPage({ viewport: { width: 400, height: 800 }, deviceScaleFactor: 2 });
     await page.addInitScript((l) => {
       localStorage.setItem("strata.level", String(l));

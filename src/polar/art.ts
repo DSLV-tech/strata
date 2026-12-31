@@ -1,22 +1,22 @@
-// Generato da art/polar_pack.py: non modificare a mano.
+// Nato da art/polar_pack.py; le coordinate ora seguono i disegni montati da art/meshy_sprites.py: non rilanciare il pack.
 import type { SpriteRect } from "./engine";
 
 export const sprites = {
-  berg0: [2, 1860, 186, 186],
-  berg1: [192, 1860, 186, 186],
-  berg2: [382, 1860, 186, 186],
-  berg3: [572, 1860, 186, 186],
-  berg4: [1530, 1436, 186, 186],
-  heli: [906, 1764, 148, 276],
-  lev_coil: [1058, 1772, 192, 192],
-  lev_coil_dead: [1254, 1772, 192, 192],
-  lev_core: [1334, 1436, 192, 192],
-  lev_core_shut: [1450, 1632, 192, 192],
-  lev_hull: [2, 1436, 900, 420],
-  mine: [1450, 1828, 176, 176],
-  player_ice: [906, 1436, 288, 324],
-  pylon: [1630, 1828, 176, 176],
-  sub: [1198, 1436, 132, 332],
+  berg0: [949, 1761, 184, 184],
+  berg1: [1135, 1761, 184, 184],
+  berg2: [1669, 1629, 184, 184],
+  berg3: [1669, 1815, 184, 184],
+  berg4: [1863, 1791, 184, 184],
+  heli: [1325, 1769, 148, 276],
+  lev_coil: [1475, 1435, 192, 192],
+  lev_coil_dead: [1475, 1629, 192, 192],
+  lev_core: [1475, 1823, 192, 192],
+  lev_core_shut: [1669, 1435, 192, 192],
+  lev_hull: [1, 1435, 946, 492],
+  mine: [1863, 1435, 176, 176],
+  player_ice: [949, 1435, 288, 324],
+  pylon: [1863, 1613, 176, 176],
+  sub: [1325, 1435, 132, 332],
 } satisfies Record<string, SpriteRect>;
 
 /** 80 righe da 40 celle (10 unita' l'una), 10 cifre esadecimali per riga. */

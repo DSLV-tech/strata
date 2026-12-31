@@ -1,4 +1,4 @@
-// Generato da art/sky_pack.py: non modificare a mano.
+// Nato da art/sky_pack.py; le coordinate ora seguono i disegni montati da art/meshy_sprites.py: non rilanciare il pack.
 import type { SpriteRect } from "../polar/engine";
 
 export const sprites = {

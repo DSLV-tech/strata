@@ -2,3 +2,5 @@ node_modules/
 art/out/
 __pycache__/
 dist/
+art/meshy/
+art/out_meshy/

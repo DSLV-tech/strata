@@ -1,25 +1,25 @@
-// Generato da art/forge_pack.py: non modificare a mano.
+// Nato da art/forge_pack.py; le coordinate ora seguono i disegni montati da art/meshy_sprites.py: non rilanciare il pack.
 import type { SpriteRect } from "../polar/engine";
 
 export const sprites = {
-  bomber: [906, 1764, 316, 250],
-  bridge: [2, 1860, 560, 116],
-  cru_core: [1226, 1736, 188, 188],
-  cru_hull: [2, 1436, 900, 420],
-  cru_pot: [1388, 1436, 188, 188],
-  cru_stack: [1418, 1628, 188, 188],
-  cru_stack_dead: [1580, 1436, 188, 188],
-  drill: [566, 1860, 170, 170],
-  hauler: [1198, 1436, 186, 296],
-  player_ember: [906, 1436, 288, 324],
-  slag0: [1418, 1820, 170, 170],
-  slag1: [1592, 1820, 170, 170],
-  slag2: [1610, 1628, 170, 170],
-  slag3: [1418, 1820, 170, 170],
-  slag4: [1592, 1820, 170, 170],
-  stack: [1772, 1436, 170, 170],
-  tank: [740, 1860, 130, 186],
-  tank_gun: [1946, 1436, 80, 170],
+  bomber: [887, 1761, 316, 250],
+  bridge: [1, 1930, 560, 116],
+  cru_core: [1419, 1625, 188, 188],
+  cru_hull: [1, 1435, 884, 494],
+  cru_pot: [1799, 1435, 188, 188],
+  cru_stack: [1419, 1435, 188, 188],
+  cru_stack_dead: [1609, 1435, 188, 188],
+  drill: [1609, 1625, 170, 170],
+  hauler: [1205, 1435, 186, 296],
+  player_ember: [887, 1435, 288, 324],
+  slag0: [1419, 1815, 170, 170],
+  slag1: [1609, 1815, 170, 170],
+  slag2: [1799, 1815, 170, 170],
+  slag3: [1419, 1815, 170, 170],
+  slag4: [1609, 1815, 170, 170],
+  stack: [1799, 1625, 170, 170],
+  tank: [1205, 1733, 130, 186],
+  tank_gun: [1337, 1733, 80, 170],
 } satisfies Record<string, SpriteRect>;
 
 /** 80 righe da 40 celle (10 unita' l'una), 10 cifre esadecimali per riga. */
